@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Eurovision Analytics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .tweet-card { border-left: 5px solid #007bff; margin-bottom: 10px; }
+        .stats-box { background: #f8f9fa; padding: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body class="container mt-5">
+    <h1 class="mb-4">Eurovision 2018 Dashboard</h1>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="stats-box mb-4">
+                <h4>Top Countries</h4>
+                <ul class="list-group">
+                    {% for c in countries %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ c._id }} <span class="badge bg-primary rounded-pill">{{ c.count }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="stats-box">
+                <h4>Top Hashtags</h4>
+                {% for h in hashtags %}
+                <span class="badge bg-secondary mb-1">#{{ h._id }} ({{ h.count }})</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <form action="/" method="get" class="mb-4 d-flex">
+                <input type="text" name="handle" class="form-control me-2" placeholder="Enter screen name (e.g. blcklcfr)" value="{{ handle or '' }}">
+                <button type="submit" class="btn btn-primary">Search Thread</button>
+            </form>
+
+            {% if thread %}
+                <h3>Thread for @{{ handle }}</h3>
+                {% for t in thread %}
+                <div class="card tweet-card">
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-muted">{{ t.created_at_dt.strftime('%I:%M %p') }}</h6>
+                        <p class="card-text">{{ t.text }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            {% elif handle %}
+                <p class="text-danger">No tweets found for @{{ handle }}.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
